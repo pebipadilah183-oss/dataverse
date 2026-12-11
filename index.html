@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATAVERSE | Belajar Struktur Data</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--bg:#0b0820;--panel:#171238;--panel2:#21194b;--purple:#a78bfa;--blue:#60a5fa;--pink:#f0abfc;--cyan:#67e8f9;--text:#f8f7ff;--muted:#bcb5dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 0%,#39216d 0,transparent 36%),radial-gradient(ellipse at 95% 35%,#102c61 0,transparent 30%),var(--bg);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5%;background:#100c2beF;border-bottom:1px solid #ffffff1c;backdrop-filter:blur(16px)}
+.brand{font-size:24px;font-weight:900;letter-spacing:1px;color:var(--pink);text-shadow:0 0 18px #c084fc66}
+.brand span{color:var(--cyan)}
+.topnote{font-size:13px;color:var(--muted)}
+.layout{max-width:1320px;margin:auto;padding:24px 4%;display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px}
+aside{height:max-content;position:sticky;top:82px;padding:16px;background:#171238d9;border:1px solid #ffffff1b;border-radius:22px;box-shadow:0 15px 40px #0003}
+.navtitle{color:#8f83bd;font-size:11px;font-weight:900;letter-spacing:2px;padding:8px 12px}
+nav button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;margin:4px 0;padding:12px;border-radius:13px;background:transparent;color:#d7d0f2;font:700 14px Nunito;border:1px solid transparent;transition:.25s}
+nav button:hover,nav button.active{background:linear-gradient(100deg,#7043c955,#2874bb33);border-color:#a78bfa66;color:white;transform:translateX(3px)}
+main{min-width:0}
+.page{display:none;animation:pageIn .45s ease both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero{position:relative;overflow:hidden;padding:30px;border-radius:25px;background:linear-gradient(120deg,#51269c,#244b9b 75%,#176a91);border:1px solid #ffffff30;box-shadow:0 20px 55px #1b0e4d66}
+.hero:after{content:"✦";position:absolute;font-size:210px;right:6%;top:-48px;color:#ffffff13;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;z-index:1;max-width:700px}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:2px;color:#e9d5ff}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.1;margin:12px 0}
+.gradient{background:linear-gradient(90deg,#f0abfc,#93c5fd,#67e8f9);-webkit-background-clip:text;color:transparent}
+.hero p{color:#e4e0ff;line-height:1.7;max-width:620px}
+.mascot{position:absolute;right:8%;bottom:14px;font-size:100px;filter:drop-shadow(0 12px 20px #10052c99);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(4deg)}}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#8b5cf6,#367be8);color:white;font:800 14px Nunito;cursor:pointer;box-shadow:0 7px 20px #6d44d944;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.13)}
+.btn.alt{background:#342b65;box-shadow:none;border:1px solid #ffffff1b}
+.btn.small{padding:8px 12px;font-size:12px}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+.card,.panel{background:linear-gradient(145deg,#1d1743ed,#15112fef);border:1px solid #ffffff1b;border-radius:19px;padding:19px;box-shadow:0 12px 30px #0002}
+.stat{display:flex;align-items:center;gap:13px}
+.staticon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#8055d533;font-size:23px}
+.stat strong{font-size:25px;display:block}
+.muted{color:var(--muted);line-height:1.65}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.sectionhead h2{margin:0;font-size:22px}
+.tag{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.7px}
+.topic{transition:.25s;position:relative;overflow:hidden}
+.topic:hover{transform:translateY(-5px);border-color:#a78bfa88;box-shadow:0 14px 30px #6036b333}
+.topic .emoji{font-size:34px}
+.topic h3{margin:9px 0 5px}
+.topic p{font-size:13px;min-height:42px}
+.progress{height:10px;background:#40365f;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#c084fc,#60a5fa,#67e8f9);border-radius:20px;transition:width .6s}
+h1,h2,h3{line-height:1.25}
+.panel h2{margin-top:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+input,select{max-width:100%;background:#0d0a24;border:1px solid #62558e;color:white;padding:11px 13px;border-radius:11px;font:600 14px Nunito;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #67e8f922}
+.visual{min-height:90px;padding:16px;background:#0d0a24;border:1px dashed #7667aa;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px 0}
+.node{padding:12px 17px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 5px 18px #5b21b666;font-weight:900;animation:pop .35s ease both}
+.node.top{outline:2px solid var(--cyan);outline-offset:3px}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.arrow{color:var(--pink);font-size:22px;font-weight:900}
+.code{background:#0b0920;border:1px solid #ffffff16;border-radius:13px;padding:15px;color:#c4b5fd;white-space:pre-wrap;overflow:auto;font:13px/1.65 Consolas,monospace}
+.quiz-choice{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;background:#292151;border:1px solid #ffffff17;border-radius:12px;color:white;font:700 14px Nunito;cursor:pointer}
+.quiz-choice.selected{border-color:var(--cyan);background:#155e75}
+.notice{padding:13px;border-radius:12px;background:#30245b;color:#ddd6fe;margin:12px 0}
+.footer{text-align:center;color:#938bb7;padding:24px;font-size:12px}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr;padding:15px}
+aside{position:static}
+.navtitle{display:none}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+nav button{font-size:12px;padding:10px}
+.mascot{right:3%;font-size:68px;opacity:.8}
+.hero{padding:23px}
+.topnote{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="brand">✦ DATA<span>VERSE</span></div>
+<div class="topnote">✨ Learn • Explore • Practice • Level Up</div>
+</header>
+
+<div class="layout">
+<aside>
+<div class="navtitle">MENU UTAMA</div>
+<nav id="nav">
+<button class="active" data-page="home">🏠 Dashboard</button>
+<button data-page="materials">📚 Materi Belajar</button>
+<button data-page="sim">🎮 Simulasi</button>
+<button data-page="quiz">📝 Kuis</button>
+<button data-page="progressPage">🏆 Progress</button>
+</nav>
+<div class="notice" style="font-size:12px;margin-top:16px">💡 Tip: coba simulasi setelah membaca materi!</div>
+</aside>
+
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<div class="hero-inner">
+<div class="eyebrow">WELCOME TO YOUR LEARNING SPACE</div>
+<h1>Jelajahi Dunia<br><span class="gradient">Struktur Data!</span></h1>
+<p>Belajar konsep pemrograman dengan materi sederhana, simulasi interaktif, contoh kode, dan kuis seru.</p>
+<button class="btn" onclick="go('materials')">Mulai belajar 🚀</button>
+</div>
+<div class="mascot">🤖</div>
+</div>
+
+<div class="stats">
+<div class="card stat"><div class="staticon">📘</div><div><strong>06</strong><span class="muted">Topik materi</span></div></div>
+<div class="card stat"><div class="staticon">🎯</div><div><strong id="doneCount">0/6</strong><span class="muted">Materi selesai</span></div></div>
+<div class="card stat"><div class="staticon">⭐</div><div><strong id="quizBest">0</strong><span class="muted">Skor kuis terbaik</span></div></div>
+</div>
+
+<div class="sectionhead">
+<div><div class="tag">PILIH PETUALANGANMU</div><h2>Materi yang bisa dipelajari</h2></div>
+</div>
+<div class="grid" id="homeTopics"></div>
+</section>
+
+<section id="materials" class="page">
+<div class="sectionhead">
+<div><div class="tag">KNOWLEDGE BASE</div><h2>📚 Materi Struktur Data</h2><p class="muted">Pilih topik untuk membaca penjelasan dan contoh kode.</p></div>
+</div>
+<div class="grid" id="materialTopics"></div>
+<div class="panel" id="materialDetail">
+<h2>Halo, penjelajah! 👋</h2>
+<p class="muted">Pilih salah satu materi di atas untuk mulai belajar.</p>
+</div>
+</section>
+
+<section id="sim" class="page">
+<div class="sectionhead">
+<div><div class="tag">INTERACTIVE LAB</div><h2>🎮 Laboratorium Simulasi</h2><p class="muted">Tambahkan dan hapus data untuk melihat cara kerja struktur data.</p></div>
+</div>
+
+<div class="panel">
+<label for="simType">Pilih simulasi</label>
+<div class="toolbar">
+<select id="simType">
+<option value="sll">Single Linked List</option>
+<option value="cll">Circular Linked List</option>
+<option value="stack">Stack (LIFO)</option>
+<option value="queue">Queue (FIFO)</option>
+</select>
+<input id="simValue" placeholder="Masukkan data, misalnya 10">
+</div>
+<div class="toolbar">
+<button class="btn" onclick="addData()">＋ Tambah</button>
+<button class="btn alt" onclick="removeData()">− Hapus</button>
+<button class="btn alt" onclick="clearData()">Reset</button>
+</div>
+<div class="visual" id="simVisual">HEAD → NULL</div>
+<p class="muted" id="simInfo">Setiap node terhubung ke node berikutnya.</p>
+</div>
+
+<div class="grid">
+<div class="panel">
+<div class="tag">SORTING</div>
+<h3>🔀 Bubble Sort</h3>
+<p class="muted">Urutkan angka dari kecil ke besar.</p>
+<input id="sortInput" value="8, 3, 5, 1, 9">
+<button class="btn" onclick="bubbleSort()">Urutkan angka</button>
+<div class="visual" id="sortVisual">8　3　5　1　9</div>
+<p id="sortInfo" class="muted">Tekan tombol untuk memulai animasi.</p>
+</div>
+
+<div class="panel">
+<div class="tag">SEARCHING</div>
+<h3>🔎 Linear Search</h3>
+<p class="muted">Cari angka dengan memeriksa satu per satu.</p>
+<input id="searchInput" value="8, 3, 5, 1, 9">
+<input id="searchTarget" placeholder="Angka yang dicari">
+<button class="btn" onclick="linearSearch()">Cari angka</button>
+<div class="visual" id="searchVisual"></div>
+<p id="searchInfo" class="muted">Masukkan angka target.</p>
+</div>
+</div>
+</section>
+
+<section id="quiz" class="page">
+<div class="sectionhead">
+<div><div class="tag">CHALLENGE TIME</div><h2>📝 Kuis DATAVERSE</h2><p class="muted">Jawab pertanyaan untuk menguji pemahamanmu.</p></div>
+</div>
+<div class="panel">
+<div class="tag" id="quizNumber">PERTANYAAN 1/6</div>
+<h3 id="question"></h3>
+<div id="choices"></div>
+<div class="toolbar">
+<button class="btn" onclick="checkAnswer()">Periksa jawaban</button>
+<button class="btn alt" onclick="nextQuestion()">Soal berikutnya →</button>
+</div>
+<p id="quizFeedback" class="muted"></p>
+</div>
+</section>
+
+<section id="progressPage" class="page">
+<div class="sectionhead">
+<div><div class="tag">YOUR ACHIEVEMENTS</div><h2>🏆 Progress Belajar</h2></div>
+</div>
+<div class="panel">
+<h3 id="progressLabel">0 dari 6 materi selesai</h3>
+<div class="progress"><div id="progressFill"></div></div>
+<p class="muted" id="progressPercent">0% selesai</p>
+<div id="progressList"></div>
+<button class="btn alt" onclick="resetProgress()">Reset progress</button>
+</div>
+</section>
+
+<div class="footer">DATAVERSE © 2026 · Belajar sedikit demi sedikit, jadi makin hebat! 💜</div>
+</main>
+</div>
+
+<script>
+const topics=[
+{
+id:'sll',emoji:'🔗',name:'Single Linked List',
+desc:'Node terhubung satu arah.',
+explain:'Single Linked List adalah struktur data yang terdiri dari node. Setiap node menyimpan data dan pointer ke node berikutnya. Node terakhir menunjuk ke NULL.',
+use:'Daftar mahasiswa, daftar lagu, dan pengelolaan data berurutan.',
+code:'struct Node {\n  int data;\n  Node* next;\n};\n\nNode* head = nullptr;'
+},
+{
+id:'cll',emoji:'⭕',name:'Circular Linked List',
+desc:'Node terakhir kembali ke awal.',
+explain:'Circular Linked List adalah linked list yang node terakhirnya terhubung kembali ke node pertama sehingga membentuk lingkaran.',
+use:'Sistem giliran, playlist berulang, dan penjadwalan proses.',
+code:'struct Node {\n  int data;\n  Node* next;\n};\n\n// Node terakhir menunjuk kembali ke head.'
+},
+{
+id:'stack',emoji:'📚',name:'Stack',
+desc:'Prinsip LIFO: terakhir masuk, pertama keluar.',
+explain:'Stack adalah struktur data dengan prinsip LIFO (Last In, First Out). Data yang terakhir dimasukkan akan menjadi data pertama yang dikeluarkan.',
+use:'Fitur undo, riwayat halaman, dan pemanggilan fungsi.',
+code:'stack<int> data;\ndata.push(10);\ndata.push(20);\ndata.pop(); // menghapus 20'
+},
+{
+id:'queue',emoji:'🚶',name:'Queue',
+desc:'Prinsip FIFO: pertama masuk, pertama keluar.',
+explain:'Queue adalah struktur data dengan prinsip FIFO (First In, First Out). Data yang masuk lebih dulu akan keluar lebih dulu.',
+use:'Antrean printer, antrean layanan, dan proses tugas.',
+code:'queue<int> data;\ndata.push(10);\ndata.push(20);\ndata.pop(); // menghapus 10'
+},
+{
+id:'sorting',emoji:'🔀',name:'Sorting',
+desc:'Mengurutkan data.',
+explain:'Sorting adalah proses mengurutkan data, misalnya dari nilai terkecil ke terbesar atau sebaliknya. Bubble Sort membandingkan dua data yang berdekatan lalu menukarnya jika urutannya salah.',
+use:'Mengurutkan nilai, nama, harga, atau data siswa.',
+code:'if (a[j] > a[j+1]) {\n  swap(a[j], a[j+1]);\n}'
+},
+{
+id:'searching',emoji:'🔎',name:'Searching',
+desc:'Mencari data tertentu.',
+explain:'Searching adalah proses menemukan data tertentu. Linear Search memeriksa setiap elemen satu per satu sampai data ditemukan atau semua elemen selesai diperiksa.',
+use:'Mencari nama, nomor induk, atau data tertentu.',
+code:'for (int i = 0; i < n; i++) {\n  if (a[i] == target) {\n    return i;\n  }\n}'
+}
+];
+
+const done=JSON.parse(localStorage.getItem('dvDone')||'[]');
+let best=Number(localStorage.getItem('dvBest')||0);
+
+function go(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+window.scrollTo({top:0,behavior:'smooth'});
+if(id==='progressPage')updateProgress();
+}
+
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+
+function topicCard(t){
+return `<article class="card topic">
+<div class="emoji">${t.emoji}</div>
+<h3>${t.name}</h3>
+<p class="muted">${t.desc}</p>
+<button class="btn small" onclick="openTopic('${t.id}')">Pelajari →</button>
+</article>`;
+}
+
+document.getElementById('homeTopics').innerHTML=topics.map(topicCard).join('');
+document.getElementById('materialTopics').innerHTML=topics.map(topicCard).join('');
+
+function openTopic(id){
+let t=topics.find(x=>x.id===id);
+document.getElementById('materialDetail').innerHTML=`
+<div class="tag">MATERI PEMBELAJARAN</div>
+<h2>${t.emoji} ${t.name}</h2>
+<p class="muted">${t.explain}</p>
+<div class="notice"><b>Contoh penggunaan:</b> ${t.use}</div>
+<h3>Contoh kode C++</h3>
+<pre class="code">${t.code.replaceAll('<','&lt;')}</pre>
+<button class="btn" onclick="markDone('${id}')">${done.includes(id)?'✓ Sudah selesai':'Tandai selesai'}</button>`;
+document.getElementById('materialDetail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function markDone(id){
+if(!done.includes(id))done.push(id);
+localStorage.setItem('dvDone',JSON.stringify(done));
+updateProgress();
+openTopic(id);
+}
+
+function updateProgress(){
+let n=done.length,p=Math.round(n/6*100);
+document.getElementById('doneCount').textContent=n+'/6';
+document.getElementById('progressLabel').textContent=n+' dari 6 materi selesai';
+document.getElementById('progressFill').style.width=p+'%';
+document.getElementById('progressPercent').textContent=p+'% selesai';
+document.getElementById('progressList').innerHTML=topics.map(t=>`<p>${done.includes(t.id)?'✅':'⬜'} ${t.name}</p>`).join('');
+document.getElementById('quizBest').textContent=best;
+}
+
+function resetProgress(){
+if(confirm('Yakin ingin mereset progress belajar?')){
+done.splice(0);
+localStorage.setItem('dvDone','[]');
+updateProgress();
+}
+}
+
+let values=[];
+
+function renderSim(){
+let type=document.getElementById('simType').value;
+let el=document.getElementById('simVisual');
+
+if(!values.length){
+el.textContent=type==='sll'?'HEAD → NULL':type==='cll'?'HEAD ↻ (kosong)':'Struktur masih kosong';
+return;
+}
+
+let html=values.map((v,i)=>`<span class="node ${type==='stack'&&i===values.length-1?'top':''}">${v}</span>`).join(type==='stack'?'':'<span class="arrow">→</span>');
+
+if(type==='sll')html='<b>HEAD →</b>'+html+'<b>→ NULL</b>';
+if(type==='cll')html='<b>HEAD →</b>'+html+'<b>↻ kembali ke HEAD</b>';
+if(type==='stack')html='<b>TOP ↓</b>'+html;
+if(type==='queue')html='<b>FRONT →</b>'+html+'<b>← REAR</b>';
+
+el.innerHTML=html;
+
+document.getElementById('simInfo').textContent=
+type==='stack'?'Stack: data terakhir masuk berada di bagian TOP (LIFO).':
+type==='queue'?'Queue: data masuk dari REAR dan keluar dari FRONT (FIFO).':
+type==='cll'?'Node terakhir terhubung kembali ke node pertama.':
+'Setiap node menunjuk ke node berikutnya.';
+}
+
+function addData(){
+let x=document.getElementById('simValue').value.trim();
+if(!x){alert('Masukkan data terlebih dahulu.');return;}
+values.push(x);
+document.getElementById('simValue').value='';
+renderSim();
+}
+
+function removeData(){
+if(!values.length){alert('Belum ada data.');return;}
+let type=document.getElementById('simType').value;
+if(type==='stack')values.pop();
+else values.shift();
+renderSim();
+}
+
+function clearData(){
+values=[];
+renderSim();
+}
+
+document.getElementById('simType').addEventListener('change',renderSim);
+renderSim();
+
+function wait(ms){
+return new Promise(r=>setTimeout(r,ms));
+}
+
+async function bubbleSort(){
+let a=document.getElementById('sortInput').value.split(',').map(x=>Number(x.trim()));
+if(a.length<1||a.some(x=>!Number.isFinite(x))){
+alert('Masukkan angka yang dipisahkan koma.');
+return;
+}
+
+let vis=document.getElementById('sortVisual');
+let info=document.getElementById('sortInfo');
+
+for(let i=0;i<a.length;i++){
+for(let j=0;j<a.length-i-1;j++){
+vis.innerHTML=a.map((v,k)=>`<span class="node ${k===j||k===j+1?'top':''}">${v}</span>`).join('');
+info.textContent=`Membandingkan ${a[j]} dan ${a[j+1]}...`;
+await wait(500);
+
+if(a[j]>a[j+1]){
+[a[j],a[j+1]]=[a[j+1],a[j]];
+vis.innerHTML=a.map(v=>`<span class="node">${v}</span>`).join('');
+await wait(350);
+}
+}
+}
+
+vis.innerHTML=a.map(v=>`<span class="node">${v}</span>`).join('');
+info.textContent='Selesai! Data sudah urut dari kecil ke besar.';
+}
+
+async function linearSearch(){
+let a=document.getElementById('searchInput').value.split(',').map(x=>Number(x.trim()));
+let target=Number(document.getElementById('searchTarget').value);
+
+if(!document.getElementById('searchTarget').value.trim()||a.some(x=>!Number.isFinite(x))){
+alert('Masukkan data dan angka target yang benar.');
+return;
+}
+
+let vis=document.getElementById('searchVisual');
+let info=document.getElementById('searchInfo');
+
+for(let i=0;i<a.length;i++){
+vis.innerHTML=a.map((v,k)=>`<span class="node ${i===k?'top':''}">${v}</span>`).join('');
+info.textContent=`Memeriksa ${a[i]}...`;
+await wait(550);
+
+if(a[i]===target){
+info.textContent=`Ketemu! Angka ${target} berada pada indeks ${i}.`;
+return;
+}
+}
+
+info.textContent=`Angka ${target} tidak ditemukan.`;
+}
+
+const questions=[
+['Prinsip utama Stack adalah?', ['FIFO','LIFO','Random'],1],
+['Queue menggunakan prinsip?', ['FIFO','LIFO','FILO'],0],
+['Node terakhir Single Linked List menunjuk ke?', ['Head','NULL','Stack'],1],
+['Proses mengurutkan data disebut?', ['Searching','Sorting','Queue'],1],
+['Linear Search memeriksa data dengan cara?', ['Satu per satu','Membagi dua','Mengacak'],0],
+['Circular Linked List membentuk?', ['Garis lurus','Lingkaran','Tabel'],1]
+];
+
+let qi=0,selected=-1,score=0;
+
+function showQuestion(){
+let q=questions[qi];
+document.getElementById('quizNumber').textContent=`PERTANYAAN ${qi+1}/${questions.length}`;
+document.getElementById('question').textContent=q[0];
+document.getElementById('choices').innerHTML=q[1].map((x,i)=>`<button class="quiz-choice ${selected===i?'selected':''}" onclick="selectChoice(${i})">${String.fromCharCode(65+i)}. ${x}</button>`).join('');
+document.getElementById('quizFeedback').textContent='';
+}
+
+function selectChoice(i){
+selected=i;
+showQuestion();
+}
+
+function checkAnswer(){
+if(selected<0){
+document.getElementById('quizFeedback').textContent='Pilih salah satu jawaban terlebih dahulu.';
+return;
+}
+
+let correct=selected===questions[qi][2];
+document.getElementById('quizFeedback').textContent=correct?'🎉 Benar! Jawaban kamu tepat.':'Belum tepat. Baca kembali materi lalu coba lagi.';
+
+if(correct){
+score++;
+best=Math.max(best,score);
+localStorage.setItem('dvBest',best);
+updateProgress();
+}
+}
+
+function nextQuestion(){
+qi=(qi+1)%questions.length;
+if(qi===0)score=0;
+selected=-1;
+showQuestion();
+}
+
+showQuestion();
+updateProgress();
+</script>
+</body>
+</html>
